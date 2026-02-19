@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Salão Convicente - Agenda</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>Salão Convicente</h1>
+        </header>
+
+        <main id="content">
+            <!-- Agenda Tab -->
+            <section id="agenda-tab" class="tab-content active">
+                <div class="calendar-header">
+                    <button id="prev-month">&lt;</button>
+                    <h2 id="current-month-year">Fevereiro 2026</h2>
+                    <button id="next-month">&gt;</button>
+                </div>
+                <div class="calendar-grid" id="calendar-grid">
+                    <!-- Calendar days will be injected here -->
+                </div>
+                <div class="day-view" id="day-view">
+                    <h3 id="selected-day-label">Hoje</h3>
+                    <div id="appointments-list" class="appointments-list">
+                        <!-- Appointments for selected day -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Finance Tab -->
+            <section id="finance-tab" class="tab-content">
+                <div class="stats-cards">
+                    <div class="card revenue">
+                        <span>Ganhos</span>
+                        <h4 id="total-revenue">0,00€</h4>
+                    </div>
+                    <div class="card expenses">
+                        <span>Gastos</span>
+                        <h4 id="total-expenses">0,00€</h4>
+                    </div>
+                    <div class="card net">
+                        <span>Total</span>
+                        <h4 id="total-net">0,00€</h4>
+                    </div>
+                </div>
+
+                <div class="finance-actions">
+                    <button id="btn-add-expense" class="btn-primary">Adicionar Gasto</button>
+                    <div class="filter-controls">
+                        <select id="finance-period">
+                            <option value="day">Dia</option>
+                            <option value="week">Semana</option>
+                            <option value="month" selected>Mês</option>
+                            <option value="year">Ano</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="records-list" id="finance-records">
+                    <!-- Revenue and Expenses list -->
+                </div>
+            </section>
+        </main>
+
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-tab="agenda-tab">
+                <i>📅</i>
+                <span>Agenda</span>
+            </button>
+            <button class="nav-item" data-tab="finance-tab">
+                <i>💰</i>
+                <span>Finanças</span>
+            </button>
+        </nav>
+
+        <!-- Modals -->
+        <div id="modal-appointment" class="modal">
+            <div class="modal-content">
+                <h3 id="modal-title">Nova Marcação</h3>
+                <form id="appointment-form">
+                    <input type="hidden" id="appt-id">
+                    <div class="form-group">
+                        <label>Hora</label>
+                        <input type="time" id="appt-time" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Cliente / Serviço</label>
+                        <input type="text" id="appt-desc" placeholder="Ex: Maria - Corte" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Preço (€)</label>
+                        <input type="number" id="appt-price" step="0.01" value="0.00" required>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" id="close-appt-modal">Cancelar</button>
+                        <button type="submit" class="btn-primary">Guardar</button>
+                    </div>
+                    <div class="modal-actions secondary" id="appt-extra-actions" style="display: none;">
+                        <button type="button" class="btn-success" id="btn-complete-appt">Concluir</button>
+                        <button type="button" class="btn-danger" id="btn-delete-appt">Apagar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="modal-expense" class="modal">
+            <div class="modal-content">
+                <h3>Novo Gasto</h3>
+                <form id="expense-form">
+                    <div class="form-group">
+                        <label>Descrição</label>
+                        <input type="text" id="exp-desc" placeholder="Ex: Tintas L'Oreal" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Valor (€)</label>
+                        <input type="number" id="exp-amount" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Data</label>
+                        <input type="date" id="exp-date" required>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" id="close-exp-modal">Cancelar</button>
+                        <button type="submit" class="btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

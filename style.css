@@ -1,0 +1,508 @@
+:root {
+    --bg-color: #0c0c0e;
+    --card-bg: rgba(28, 28, 30, 0.7);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #ffffff;
+    --text-secondary: #a1a1aa;
+    --accent-color: #d4af37;
+    --accent-hover: #f1c40f;
+    --danger: #ff453a;
+    --success: #32d74b;
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --safe-top: env(safe-area-inset-top);
+    --safe-bottom: env(safe-area-inset-bottom);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 40%);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+    padding-top: var(--safe-top);
+    padding-bottom: calc(90px + var(--safe-bottom));
+    min-height: 100vh;
+}
+
+header {
+    padding: 3rem 1.5rem 1.5rem;
+    text-align: center;
+    background: linear-gradient(to bottom, rgba(12, 12, 14, 1) 0%, rgba(12, 12, 14, 0) 100%);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #fff 30%, #d4af37 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+main {
+    padding: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* Tabs */
+.tab-content {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tab-content.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Calendar */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    padding: 1rem 1.2rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.calendar-header h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+.calendar-header button {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.calendar-header button:active {
+    transform: scale(0.9);
+    background: var(--accent-color);
+    color: #000;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-bottom: 2.5rem;
+}
+
+.cal-day-name {
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cal-day {
+    aspect-ratio: 1/1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    font-size: 1rem;
+    font-weight: 500;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cal-day.today {
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+    background: rgba(212, 175, 55, 0.05);
+}
+
+.cal-day.active {
+    background: var(--accent-color);
+    color: #000;
+    font-weight: 800;
+    border-color: var(--accent-color);
+    transform: scale(1.1);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+    z-index: 2;
+}
+
+.cal-day.other-month {
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+.cal-dot {
+    width: 5px;
+    height: 5px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 8px;
+    box-shadow: 0 0 10px var(--accent-color);
+}
+
+.cal-day.active .cal-dot {
+    background: #000;
+    box-shadow: none;
+}
+
+/* Day View */
+.day-view {
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(20px);
+}
+
+.day-view h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+/* Appointment List */
+.appointment-item {
+    display: flex;
+    align-items: center;
+    padding: 1.2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    transition: all 0.2s;
+}
+
+.appointment-item:active {
+    transform: scale(0.98);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.appointment-item.completed {
+    border-left: 4px solid var(--success);
+    background: rgba(50, 215, 75, 0.05);
+}
+
+.appt-time {
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--accent-color);
+    min-width: 70px;
+}
+
+.appt-info {
+    flex: 1;
+    margin-left: 0.5rem;
+}
+
+.appt-desc {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.appt-price {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.btn-add-appt {
+    width: 100%;
+    padding: 1.2rem;
+    border-radius: 20px;
+    background: var(--glass-bg);
+    border: 2px dashed var(--glass-border);
+    color: var(--text-secondary);
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 0.5rem;
+}
+
+/* Finance */
+.stats-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-bottom: 2rem;
+}
+
+.card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 1.5rem;
+    border-radius: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card div {
+    text-align: left;
+}
+
+.card span {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card h4 {
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.card.revenue h4 {
+    color: var(--success);
+}
+
+.card.expenses h4 {
+    color: var(--danger);
+}
+
+.card.net {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(0, 0, 0, 0));
+    border-color: var(--accent-color);
+}
+
+.card.net h4 {
+    color: var(--accent-color);
+}
+
+/* Bottom Nav */
+.bottom-nav {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    height: 70px;
+    background: rgba(28, 28, 30, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 25px;
+    display: flex;
+    justify-content: space-around;
+    padding-bottom: 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.nav-item {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 4px;
+    transition: all 0.3s;
+}
+
+.nav-item.active {
+    color: var(--accent-color);
+}
+
+.nav-item.active i {
+    transform: translateY(-5px);
+    text-shadow: 0 5px 15px rgba(212, 175, 55, 0.5);
+}
+
+/* Modals */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background: #1c1c1e;
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
+    border: 1px solid var(--glass-border);
+    width: 90%;
+    max-width: 400px;
+    padding: 2.5rem;
+    border-radius: 32px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+    transform: translateY(30px) scale(0.95);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal.active .modal-content {
+    transform: translateY(0) scale(1);
+}
+
+.modal h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    text-align: center;
+    background: linear-gradient(135deg, #fff 0%, var(--accent-color) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+input,
+select {
+    width: 100%;
+    background: #000;
+    border: 1px solid #333;
+    color: #fff;
+    padding: 1.1rem;
+    border-radius: 16px;
+    font-size: 1rem;
+    font-family: var(--font-main);
+    transition: all 0.3s;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.2), inset 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 2.5rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-color) 0%, #b8860b 100%);
+    color: #000 !important;
+    border: none;
+    padding: 1.1rem;
+    border-radius: 16px;
+    font-weight: 800;
+    font-size: 1rem;
+    width: 100%;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+    transition: all 0.3s;
+}
+
+.btn-secondary {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: #fff;
+    padding: 1.1rem;
+    border-radius: 16px;
+    font-weight: 600;
+    width: 100%;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.modal-actions.secondary {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.btn-success {
+    background: rgba(50, 215, 75, 0.2);
+    color: var(--success);
+    border: 1px solid var(--success);
+}
+
+.btn-danger {
+    background: rgba(255, 69, 58, 0.2);
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+
+.btn-success,
+.btn-danger {
+    padding: 0.8rem;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    flex: 1;
+}
+
+.btn-del-tiny {
+    background: rgba(255, 69, 58, 0.1);
+    border: none;
+    color: var(--danger);
+    font-weight: 800;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
